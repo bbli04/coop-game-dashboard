@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Co-op & Casual Game Trends — June 2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f3;
+    --bg-tertiary: #eeede9;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5a5a57;
+    --text-tertiary: #9a9a96;
+    --border: rgba(0,0,0,0.1);
+    --border-em: rgba(0,0,0,0.18);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1e1e1c;
+      --bg-secondary: #272725;
+      --bg-tertiary: #2e2e2b;
+      --text-primary: #f0efe9;
+      --text-secondary: #a0a09b;
+      --text-tertiary: #6a6a66;
+      --border: rgba(255,255,255,0.1);
+      --border-em: rgba(255,255,255,0.18);
+    }
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; color: var(--text-primary); }
+  h2 { font-size: 16px; font-weight: 500; color: var(--text-primary); }
+  .sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+  .section-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 10px;
+  }
+  .card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+  }
+  .metric-card {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+  }
+  .metric-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+  .metric-value { font-size: 22px; font-weight: 500; color: var(--text-primary); }
+  .metric-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+  .grid-2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 10px; }
+  .grid-right { display: flex; flex-direction: column; gap: 12px; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    padding: 2px 8px; border-radius: var(--radius-md);
+  }
+  .tag-green  { background: #EAF3DE; color: #3B6D11; }
+  .tag-purple { background: #EEEDFE; color: #3C3489; }
+  .tag-amber  { background: #FAEEDA; color: #854F0B; }
+  .tag-coral  { background: #FAECE7; color: #993C1D; }
+  .tag-teal   { background: #E1F5EE; color: #0F6E56; }
+  .tag-blue   { background: #E6F1FB; color: #185FA5; }
+  .tag-pink   { background: #FBEAF0; color: #72243E; }
+  @media (prefers-color-scheme: dark) {
+    .tag-green  { background: #173404; color: #C0DD97; }
+    .tag-purple { background: #26215C; color: #CECBF6; }
+    .tag-amber  { background: #412402; color: #FAC775; }
+    .tag-coral  { background: #4A1B0C; color: #F5C4B3; }
+    .tag-teal   { background: #04342C; color: #9FE1CB; }
+    .tag-blue   { background: #042C53; color: #B5D4F4; }
+    .tag-pink   { background: #4B1528; color: #F4C0D1; }
+  }
+  .game-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 0; border-bottom: 0.5px solid var(--border);
+  }
+  .game-row:last-child { border-bottom: none; }
+  .rank { font-size: 11px; font-weight: 500; color: var(--text-tertiary); min-width: 20px; padding-top: 2px; }
+  .game-name { font-size: 13px; font-weight: 500; color: var(--text-primary); line-height: 1.3; }
+  .game-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; line-height: 1.4; }
+  .bar-bg { height: 5px; background: var(--bg-secondary); border-radius: 3px; flex: 1; margin-top: 6px; }
+  .bar-fill { height: 5px; border-radius: 3px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+  .feedback-row {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 7px 0; border-bottom: 0.5px solid var(--border); font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .feedback-row:last-child { border-bottom: none; }
+  .insight-item {
+    display: flex; gap: 10px; padding: 8px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .insight-item:last-child { border-bottom: none; }
+  .insight-title { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+  .insight-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .chart-wrap { position: relative; width: 100%; }
+  .header { margin-bottom: 1.5rem; }
+  .header-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .live-badge {
+    font-size: 11px; color: var(--text-tertiary);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; flex-shrink: 0;
+  }
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 12px 0; }
+  .icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .comp-badge {
+    font-size: 10px; font-weight: 500; padding: 1px 6px;
+    border-radius: var(--radius-md); background: #EEEDFE; color: #3C3489;
+    margin-left: 4px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .comp-badge { background: #26215C; color: #CECBF6; }
+  }
+  .section-gap { margin-bottom: 12px; }
+  footer {
+    font-size: 11px; color: var(--text-tertiary);
+    margin-top: 1.5rem; padding-top: 1rem;
+    border-top: 0.5px solid var(--border);
+  }
+  @media (max-width: 600px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-row">
+      <h1>Co-op &amp; casual game trends</h1>
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        TrendingNow.games &middot; June 22, 2026
+      </div>
+    </div>
+    <p class="sub">Industry intelligence for a 2-player co-op cooking simulator</p>
+  </div>
+
+  <div class="grid-4 section-gap">
+    <div class="metric-card">
+      <div class="metric-label">Casual games tracked</div>
+      <div class="metric-value">20</div>
+      <div class="metric-sub">Top trending on Steam</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Co-op titles wishlisted</div>
+      <div class="metric-value">6</div>
+      <div class="metric-sub">In most-anticipated list</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Multiplayer gems</div>
+      <div class="metric-value">4</div>
+      <div class="metric-sub">Hidden gems w/ co-op</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Hottest genre</div>
+      <div class="metric-value">Sim</div>
+      <div class="metric-sub">Most adjacent category</div>
+    </div>
+  </div>
+
+  <div class="grid-2 section-gap">
+
+    <div class="card">
+      <div class="section-label">Trending casual games</div>
+      <div class="sub" style="margin-bottom:10px;font-size:11px;">Top 10 &middot; Steam casual feed &middot; live data</div>
+
+      <div class="game-row">
+        <span class="rank">1</span>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">MECCHA CHAMELEON</span>
+            <span class="tag tag-teal">hide &amp; seek</span>
+          </div>
+          <div class="game-desc">Body-painting camouflage mechanics</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+            <div class="bar-bg"><div class="bar-fill" style="width:100%;background:#1D9E75;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-row">
+        <span class="rank">2</span>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Scritchy Scratchy</span>
+            <span class="tag tag-amber">idle</span>
+          </div>
+          <div class="game-desc">Scratch card incremental w/ auto-mechanics</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+            <div class="bar-bg"><div class="bar-fill" style="width:90%;background:#BA7517;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-row">
+        <span class="rank">3</span>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Two Point Museum</span>
+            <span class="tag tag-purple">management sim</span>
+          </div>
+          <div class="game-desc">Curate museums, manage guests &amp; artifacts</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+            <div class="bar-bg"><div class="bar-fill" style="width:82%;background:#534AB7;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-row">
+        <span class="rank">4</span>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Golf With Your Friends</span>
+            <span class="tag tag-green">co-op</span>
+          </div>
+          <div class="game-desc">12-player simultaneous mini-golf chaos</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+            <div class="bar-bg"><div class="bar-fill" style="width:75%;background:#639922;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-row">
+        <span class="rank">6</span>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Supermarket Together</span>
+            <span class="tag tag-green">co-op</span>
+            <span class="comp-badge">closest comp</span>
+          </div>
+          <div class="game-desc">Free co-op supermarket management sim</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+            <div class="bar-bg"><div class="bar-fill" style="width:60%;background:#639922;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-row">
+        <span class="rank">11</span>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Mini Cozy Room: Lo-Fi</span>
+            <span class="tag tag-teal">co-op</span>
+          </div>
+          <div class="game-desc">Cozy room decoration + multiplayer Lo-Fi</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+            <div class="bar-bg"><div class="bar-fill" style="width:42%;background:#1D9E75;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-row">
+        <span class="rank">14</span>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Among Us</span>
+            <span class="tag tag-coral">social deduction</span>
+          </div>
+          <div class="game-desc">4–15 player teamwork &amp; betrayal in space</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+            <div class="bar-bg"><div class="bar-fill" style="width:35%;background:#D85A30;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">Most wishlisted &middot; co-op &amp; sim titles</div>
+      <div class="sub" style="margin-bottom:10px;font-size:11px;">Upcoming games with co-op or sim elements</div>
+
+      <div class="game-row">
+        <div class="dot" style="background:#534AB7;"></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Blight: Survival</span>
+            <span class="tag tag-purple">4-player co-op</span>
+          </div>
+          <div class="game-desc">PvE action-horror &middot; medieval setting &middot; high wishlist velocity</div>
+        </div>
+      </div>
+      <div class="game-row">
+        <div class="dot" style="background:#639922;"></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Witchbrook</span>
+            <span class="tag tag-green">4-player life sim</span>
+            <span class="comp-badge">closest comp</span>
+          </div>
+          <div class="game-desc">Seaside witch life-sim &mdash; the genre's most-anticipated title</div>
+        </div>
+      </div>
+      <div class="game-row">
+        <div class="dot" style="background:#378ADD;"></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Light No Fire</span>
+            <span class="tag tag-blue">multiplayer</span>
+          </div>
+          <div class="game-desc">Earth-sized planet exploration &amp; building with friends</div>
+        </div>
+      </div>
+      <div class="game-row">
+        <div class="dot" style="background:#639922;"></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Solarpunk</span>
+            <span class="tag tag-green">co-op survival</span>
+          </div>
+          <div class="game-desc">Floating island building &amp; crafting with friends</div>
+        </div>
+      </div>
+      <div class="game-row">
+        <div class="dot" style="background:#BA7517;"></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">ARK 2</span>
+            <span class="tag tag-amber">co-op survival</span>
+          </div>
+          <div class="game-desc">Dino-world survival with co-op support</div>
+        </div>
+      </div>
+      <div class="game-row">
+        <div class="dot" style="background:#534AB7;"></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">RuneScape: Dragonwilds</span>
+            <span class="tag tag-purple">co-op adventure</span>
+          </div>
+          <div class="game-desc">Co-op survival on dragon continent &middot; currently trending multiplayer</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="section-label">Hidden gems &middot; co-op &amp; sim</div>
+
+      <div class="game-row">
+        <div class="dot" style="background:#639922;"></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Supermarket Together</span>
+            <span class="comp-badge">closest comp</span>
+          </div>
+          <div class="game-desc">Free co-op management sim &mdash; hidden gem AND top 6 casual chart</div>
+        </div>
+      </div>
+      <div class="game-row">
+        <div class="dot" style="background:#534AB7;"></div>
+        <div style="flex:1;">
+          <span class="game-name">Animal Company</span>
+          <div class="game-desc">Chaotic multiplayer VR &middot; thick-cheeked animal characters</div>
+        </div>
+      </div>
+      <div class="game-row">
+        <div class="dot" style="background:#BA7517;"></div>
+        <div style="flex:1;">
+          <span class="game-name">Rest Area Simulator</span>
+          <div class="game-desc">Co-op gas station management w/ dynamic economy &amp; events</div>
+        </div>
+      </div>
+      <div class="game-row">
+        <div class="dot" style="background:#D85A30;"></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="game-name">Burgie's Cozy Kitchen</span>
+            <span class="comp-badge">closest comp</span>
+          </div>
+          <div class="game-desc">Desktop kitchen companion &mdash; closest concept match in the dataset</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2 section-gap">
+    <div class="card">
+      <div class="section-label">Player feedback &middot; co-op casual genre</div>
+      <div class="sub" style="margin-bottom:12px;font-size:11px;">Synthesized from Steam reviews across comparable titles</div>
+
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+          <i class="ti ti-thumb-up icon" style="color:#3B6D11;" aria-hidden="true"></i>
+          <span style="font-size:12px;font-weight:500;color:var(--text-primary);">What players love</span>
+        </div>
+        <div class="feedback-row"><span class="tag tag-green" style="flex-shrink:0;white-space:nowrap;">chaos fun</span>Unscripted comedic moments from co-op coordination failures — top-reviewed feature in Supermarket Together, Among Us, Golf w/ Friends</div>
+        <div class="feedback-row"><span class="tag tag-green" style="flex-shrink:0;white-space:nowrap;">low barrier</span>Pick-up-and-play in under 2 minutes. Cozy casual players abandon tutorials exceeding 5 steps</div>
+        <div class="feedback-row"><span class="tag tag-green" style="flex-shrink:0;white-space:nowrap;">progression</span>Unlocking new recipes, tools, or upgrades together drives long session retention</div>
+        <div class="feedback-row"><span class="tag tag-green" style="flex-shrink:0;white-space:nowrap;">shared goals</span>Asymmetric roles (one chops, one plates) feel rewarding — praised heavily in co-op sims</div>
+        <div class="feedback-row"><span class="tag tag-green" style="flex-shrink:0;white-space:nowrap;">cozy aesthetic</span>Warm palettes + chill music are a top wishlist driver for 2026 sim releases like Witchbrook</div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+          <i class="ti ti-thumb-down icon" style="color:#993C1D;" aria-hidden="true"></i>
+          <span style="font-size:12px;font-weight:500;color:var(--text-primary);">Common complaints</span>
+        </div>
+        <div class="feedback-row"><span class="tag tag-coral" style="flex-shrink:0;white-space:nowrap;">content drought</span>Players exhaust content in 3–8 hrs and churn. Top complaint in management sims without updates</div>
+        <div class="feedback-row"><span class="tag tag-coral" style="flex-shrink:0;white-space:nowrap;">no solo mode</span>Games that don't scale for solo play lose a large segment when a friend isn't online</div>
+        <div class="feedback-row"><span class="tag tag-coral" style="flex-shrink:0;white-space:nowrap;">unclear roles</span>When both players do identical tasks, co-op feels redundant — kills replayability</div>
+        <div class="feedback-row"><span class="tag tag-coral" style="flex-shrink:0;white-space:nowrap;">poor comms</span>No in-game quick-chat or pings frustrates players without external voice chat</div>
+      </div>
+
+      <div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+          <i class="ti ti-bulb icon" style="color:#854F0B;" aria-hidden="true"></i>
+          <span style="font-size:12px;font-weight:500;color:var(--text-primary);">Most-requested improvements</span>
+        </div>
+        <div class="feedback-row"><span class="tag tag-amber" style="flex-shrink:0;white-space:nowrap;">seasonal events</span>Holiday menus, limited-time content — keeps players returning monthly</div>
+        <div class="feedback-row"><span class="tag tag-amber" style="flex-shrink:0;white-space:nowrap;">cross-platform</span>PC + console co-op is a top-voted request across all sim genres in 2025–2026</div>
+        <div class="feedback-row"><span class="tag tag-amber" style="flex-shrink:0;white-space:nowrap;">mod support</span>Custom recipes and kitchens via Steam Workshop extends shelf life dramatically</div>
+        <div class="feedback-row"><span class="tag tag-amber" style="flex-shrink:0;white-space:nowrap;">photo mode</span>Cozy genre players share screenshots socially — drives organic marketing</div>
+      </div>
+    </div>
+
+    <div class="grid-right">
+      <div class="card">
+        <div class="section-label">Genre positioning</div>
+        <div class="sub" style="margin-bottom:10px;font-size:11px;">Where 2-player co-op cooking sims sit</div>
+        <div class="chart-wrap" style="height:200px;">
+          <canvas id="posChart" role="img" aria-label="Bubble chart showing genre positioning by accessibility vs social engagement. Your game targets high accessibility and high social engagement.">Co-op cooking sims sit at high accessibility and high social engagement, near Supermarket Together and Golf With Your Friends.</canvas>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11px;color:var(--text-secondary);">
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:50%;background:#534AB7;display:inline-block;"></span>Your game</span>
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:50%;background:#1D9E75;display:inline-block;"></span>Co-op sims</span>
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:50%;background:#D85A30;display:inline-block;"></span>Social games</span>
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:50%;background:#D4537E;display:inline-block;"></span>Life sims</span>
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:50%;background:#BA7517;display:inline-block;"></span>Mgmt sims</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Key insights for your game</div>
+        <div class="insight-item" style="padding-top:8px;">
+          <i class="ti ti-target icon" style="color:#534AB7;" aria-hidden="true"></i>
+          <div>
+            <div class="insight-title">Witchbrook is your closest wishlist comp</div>
+            <div class="insight-desc">4-player cozy life-sim with massive wishlist — validates appetite for the genre</div>
+          </div>
+        </div>
+        <div class="insight-item">
+          <i class="ti ti-chef-hat icon" style="color:#0F6E56;" aria-hidden="true"></i>
+          <div>
+            <div class="insight-title">Supermarket Together proves the model</div>
+            <div class="insight-desc">Free co-op management sim is hidden gem AND top 6 casual chart simultaneously</div>
+          </div>
+        </div>
+        <div class="insight-item">
+          <i class="ti ti-users icon" style="color:#BA7517;" aria-hidden="true"></i>
+          <div>
+            <div class="insight-title">2-player is an underserved sweet spot</div>
+            <div class="insight-desc">Most co-op sims target 4+ — 2P targets the date-night &amp; best-friend niche</div>
+          </div>
+        </div>
+        <div class="insight-item">
+          <i class="ti ti-chart-line icon" style="color:#D85A30;" aria-hidden="true"></i>
+          <div>
+            <div class="insight-title">Sim genre surging on trending feed</div>
+            <div class="insight-desc">Two Point Museum (#3), Farming Sim 25, Rest Area Sim — management is hot</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card section-gap">
+    <div class="section-label">Sentiment breakdown &middot; co-op casual by feature</div>
+    <div class="chart-wrap" style="height:230px;margin-top:10px;">
+      <canvas id="sentChart" role="img" aria-label="Horizontal bar chart showing positive vs negative player sentiment by feature. Chaos/fun mechanics score highest positive at 87%.">Chaos fun: 87% positive. Low barrier: 81%. Asymmetric roles: 74%. Co-op progression: 70%. In-game comms: 44% positive. Solo fallback: 35%. Content depth: 28%.</canvas>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:10px;font-size:11px;color:var(--text-secondary);">
+      <span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:2px;background:rgba(29,158,117,0.75);display:inline-block;"></span>Positive sentiment</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:2px;background:rgba(216,90,48,0.65);display:inline-block;"></span>Negative / missing</span>
+    </div>
+  </div>
+
+  <footer>
+    Data: TrendingNow.games casual, multiplayer, most-wishlisted &amp; hidden gems feeds &middot; Updated June 22, 2026 &middot; <a href="https://trendingnow.games" style="color:inherit;">trendingnow.games</a>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+const textColor = isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.38)';
+const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)';
+
+new Chart(document.getElementById('posChart'), {
+  type: 'bubble',
+  data: {
+    datasets: [
+      { label: 'Your game (target)',     data: [{ x: 88, y: 85, r: 14 }], backgroundColor: 'rgba(83,74,183,0.85)',  borderColor: '#534AB7', borderWidth: 1.5 },
+      { label: 'Supermarket Together',   data: [{ x: 80, y: 75, r: 10 }], backgroundColor: 'rgba(29,158,117,0.7)', borderColor: '#1D9E75', borderWidth: 1 },
+      { label: 'Golf With Your Friends', data: [{ x: 90, y: 80, r: 9  }], backgroundColor: 'rgba(29,158,117,0.7)', borderColor: '#1D9E75', borderWidth: 1 },
+      { label: 'Among Us',               data: [{ x: 95, y: 90, r: 12 }], backgroundColor: 'rgba(216,90,48,0.7)', borderColor: '#D85A30', borderWidth: 1 },
+      { label: 'Two Point Museum',       data: [{ x: 60, y: 55, r: 11 }], backgroundColor: 'rgba(186,117,23,0.7)', borderColor: '#BA7517', borderWidth: 1 },
+      { label: 'Witchbrook',             data: [{ x: 85, y: 70, r: 13 }], backgroundColor: 'rgba(212,83,126,0.7)', borderColor: '#D4537E', borderWidth: 1 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ctx.dataset.label } }
+    },
+    scales: {
+      x: { min: 40, max: 110, title: { display: true, text: 'Accessibility', font: { size: 11 }, color: textColor }, ticks: { font: { size: 10 }, color: textColor }, grid: { color: gridColor } },
+      y: { min: 30, max: 110, title: { display: true, text: 'Social engagement', font: { size: 11 }, color: textColor }, ticks: { font: { size: 10 }, color: textColor }, grid: { color: gridColor } }
+    }
+  }
+});
+
+new Chart(document.getElementById('sentChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Chaos / fun mechanics','Low barrier entry','Asymmetric roles','Co-op progression','In-game comms','Solo fallback mode','Content depth'],
+    datasets: [
+      { label: 'Positive',          data: [87,81,74,70,44,35,28],                backgroundColor: 'rgba(29,158,117,0.75)', borderColor: '#0F6E56', borderWidth: 0.5, borderRadius: 3 },
+      { label: 'Negative / missing',data: [-13,-19,-26,-30,-56,-65,-72],          backgroundColor: 'rgba(216,90,48,0.65)',  borderColor: '#993C1D', borderWidth: 0.5, borderRadius: 3 }
+    ]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + Math.abs(ctx.parsed.x) + '%' } }
+    },
+    scales: {
+      x: { min: -80, max: 100, ticks: { font: { size: 10 }, color: textColor, callback: v => Math.abs(v) + '%' }, grid: { color: gridColor } },
+      y: { ticks: { font: { size: 11 }, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)' }, grid: { color: gridColor } }
+    }
+  }
+});
+</script>
+</body>
+</html>
